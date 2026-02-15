@@ -1,4 +1,4 @@
-from flask import Flask, Response, request, send_from_directory
+from flask import Flask, Response, request, send_from_directory, jsonify
 from google import genai
 from dotenv import load_dotenv
 import os
@@ -38,7 +38,7 @@ def sse():
     def event_stream():
         try:
             response = client.models.generate_content_stream(
-                model="gemini-2.5-flash-lite",
+                model="gemini-2.0-flash",
                 contents=[prompt],
             )
 
@@ -61,7 +61,7 @@ def sse():
                 if m:
                     retry_seconds = m.group(1)
 
-                nice = "⚠️ Rate limit hit (Gemini free tier)."
+                nice = "=== Rate limit hit (Gemini free tier). ==="
                 if retry_seconds:
                     nice += f" Try again in ~{retry_seconds}s."
                 else:
@@ -69,15 +69,32 @@ def sse():
 
                 nice += "\n\n**Fix:** enable billing or use a different key/project."
 
-                yield f"data: {json.dumps({'text': '\\n\\n' + nice})}\n\n"
+                yield f"data: {json.dumps({'text':nice})}\n\n"
                 yield "event: done\ndata: {}\n\n"
                 return
 
             # Generic error fallback (clean)
-            yield f"data: {json.dumps({'text': '\\n\\n⚠️ Server error.'})}\n\n"
+            yield f"data: {json.dumps({'text': 'Server error.'})}\n\n"
             yield "event: done\ndata: {}\n\n"
 
     return Response(event_stream(), mimetype="text/event-stream")
+
+
+@app.get("/api/models")
+def getModels():
+    lst = models()
+    return jsonify({
+        "ok": True,
+        "count": len(lst),
+        "models": lst
+    }), 200
+
+def models():
+    l = []
+    for m in client.models.list():
+        l.append(m.name)
+    return(l)
+    
 
 if __name__ == "__main__":
     app.run(host="127.0.0.1", port=5000, debug=True, threaded=True)
