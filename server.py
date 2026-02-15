@@ -14,6 +14,7 @@ client = genai.Client(api_key=api_key)
 
 app = Flask(__name__)
 
+model_curr="gemini-2.5-flash-lite"
 
 # Serve the HTML page
 @app.get("/")
@@ -38,7 +39,7 @@ def sse():
     def event_stream():
         try:
             response = client.models.generate_content_stream(
-                model="gemini-2.0-flash",
+                model=model_curr,
                 contents=[prompt],
             )
 
@@ -95,6 +96,9 @@ def models():
         l.append(m.name)
     return(l)
     
+@app.get("/api/which-model")
+def whichModel():
+    return (jsonify(model_curr),200)
 
 if __name__ == "__main__":
     app.run(host="127.0.0.1", port=5000, debug=True, threaded=True)
