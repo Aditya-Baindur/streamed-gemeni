@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: streamed-gemeni
+    env: docker
+    plan: free
+    autoDeploy: false
+
+    envVars:
+      - key: PORT
+        value: 10000
+
+      - key: GEMINI_API_KEY
+        sync: false
