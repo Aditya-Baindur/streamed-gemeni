@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Chat</title>
+
+    <!-- Tailwind CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Markdown + Sanitization -->
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/dompurify@3.0.8/dist/purify.min.js"></script>
+    <link rel="stylesheet" href="assets/md.css"/>
+  </head>
+
+  <body class="bg-neutral-950 text-neutral-100">
+    <!-- Top bar (very minimal) -->
+    <div class="sticky top-0 z-20 border-b border-white/5 bg-neutral-950/80 backdrop-blur">
+      <div class="mx-auto flex max-w-3xl items-center justify-between px-4 py-3">
+        <div class="text-sm font-medium text-neutral-200">Chat</div>
+        <button
+          id="clearBtn"
+          type="button"
+          class="rounded-md px-2 py-1 text-xs text-neutral-400 hover:bg-white/5 hover:text-neutral-200"
+        >
+          Clear
+        </button>
+      </div>
+    </div>
+
+    <!-- Chat area -->
+    <main class="mx-auto flex min-h-[calc(100vh-52px)] max-w-3xl flex-col">
+      <!-- Outer frame stays clean; scroll is inside -->
+      <section class="relative flex-1">
+        <div id="chatScroll" class="h-full overflow-y-auto">
+          <div id="messages"></div>
+          <div id="bottom"></div>
+        </div>
+      </section>
+
+      <!-- Composer (sticky bottom like ChatGPT) -->
+      <div class="sticky bottom-0 bg-neutral-950/85 backdrop-blur">
+        <div class="mx-auto max-w-3xl px-4 pb-5 pt-3">
+          <form id="form" class="space-y-2">
+            <div
+              class="flex items-end gap-2 rounded-2xl border border-white/10 bg-white/[0.04] px-3 py-2 shadow-[0_0_0_1px_rgba(255,255,255,0.02)]"
+            >
+              <!-- IMPORTANT: keep id="prompt" and do not disable it -->
+              <textarea
+                id="prompt"
+                rows="1"
+                placeholder="Message"
+                class="max-h-40 min-h-[44px] flex-1 resize-none bg-transparent px-1 py-2 text-sm outline-none placeholder:text-neutral-500"
+                autocomplete="off"
+              ></textarea>
+
+              <button
+                id="stopBtn"
+                type="button"
+                class="hidden rounded-xl px-3 py-2 text-sm text-neutral-300 hover:bg-white/5"
+                title="Stop (Esc)"
+              >
+                Stop
+              </button>
+
+              <button
+                id="send"
+                type="submit"
+                class="rounded-xl bg-white px-4 py-2 text-sm font-medium text-black hover:bg-neutral-200 active:scale-[0.98]"
+              >
+                Send
+              </button>
+            </div>
+
+            <div class="text-[11px] text-neutral-500">
+              Enter to send • Shift+Enter newline • Esc to stop
+            </div>
+          </form>
+        </div>
+      </div>
+    </main>
+
+    <script src="assets/main.js"></script>
+  </body>
+</html>

@@ -1,0 +1,37 @@
+::-webkit-scrollbar { width: 10px; }
+::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.08); border-radius: 999px; }
+::-webkit-scrollbar-thumb:hover { background: rgba(255,255,255,0.12); }
+
+/* Markdown (tight, readable) */
+.markdown { line-height: 1.65; }
+.markdown h1,.markdown h2,.markdown h3 { font-weight: 650; margin: 0.9rem 0 0.35rem; }
+.markdown p { margin: 0.35rem 0; }
+.markdown ul { list-style: disc; margin: 0.4rem 0 0.4rem 1.25rem; }
+.markdown ol { list-style: decimal; margin: 0.4rem 0 0.4rem 1.25rem; }
+.markdown li { margin: 0.15rem 0; }
+.markdown code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono","Courier New", monospace;
+    font-size: 0.92em;
+    background: rgba(255,255,255,0.07);
+    padding: 0.14rem 0.35rem;
+    border-radius: 0.55rem;
+}
+.markdown pre {
+    margin: 0.8rem 0;
+    padding: 0.95rem;
+    border-radius: 0.9rem;
+    overflow-x: auto;
+    background: rgba(0,0,0,0.35);
+    border: 1px solid rgba(255,255,255,0.08);
+}
+.markdown pre code { background: transparent; padding: 0; border-radius: 0; font-size: 0.88em; }
+.markdown blockquote {
+    margin: 0.8rem 0;
+    padding-left: 0.9rem;
+    border-left: 3px solid rgba(255,255,255,0.18);
+    color: rgba(255,255,255,0.75);
+}
+.markdown a { text-decoration: underline; text-underline-offset: 2px; }
+
+/* Prevent overscroll bounce */
+html, body { height: 100%; overscroll-behavior: none; }
